@@ -4,9 +4,6 @@
     box-sizing: border-box;
 }
 
-
-/* --- ANIMASI --- */
-
 @keyframes fadeInUp {
     from {
         opacity: 0;
@@ -51,7 +48,7 @@ body {
     left: 0;
     width: 100%;
     height: 100vh;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)), url('background.PNG');
+    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)), url('background.png');
     background-size: cover;
     background-position: center;
     display: flex;
@@ -128,7 +125,7 @@ body {
 /* --- 2. DESAIN KONTEN UTAMA --- */
 
 #main-content {
-    background-image: url('background.PNG');
+    background-image: url('background.png');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -540,6 +537,43 @@ input[type="range"]::-webkit-slider-thumb {
 
 .toast.show {
     transform: translateX(-50%) translateY(0);
+}
+
+
+/* --- TOMBOL MUSIK MENGAMBANG --- */
+
+.btn-music {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 45px;
+    height: 45px;
+    background: rgba(26, 26, 26, 0.8);
+    border: 1px solid #d4af37;
+    border-radius: 50%;
+    color: #d4af37;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 10000;
+    transition: all 0.3s ease;
+}
+
+.btn-music svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.btn-music.playing svg {
+    animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
 }
 
 
