@@ -4,6 +4,9 @@
     box-sizing: border-box;
 }
 
+
+/* --- ANIMASI --- */
+
 @keyframes fadeInUp {
     from {
         opacity: 0;
@@ -32,8 +35,99 @@
     animation-delay: 1.2s;
 }
 
+html,
 body {
-    background-color: #222;
+    width: 100%;
+    font-family: sans-serif;
+    background-color: #111;
+}
+
+
+/* --- 1. DESAIN COVER PEMBUKA --- */
+
+.cover-page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)), url('background.PNG');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 9999;
+    transition: transform 0.8s ease-in-out;
+}
+
+.cover-page.slide-up {
+    transform: translateY(-100%);
+}
+
+.cover-content {
+    color: #fff;
+    padding: 20px;
+    width: 100%;
+}
+
+.cover-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.cover-names {
+    font-family: 'Great Vibes', cursive;
+    font-size: 60px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.cover-date {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    letter-spacing: 1px;
+    margin-bottom: 40px;
+}
+
+.btn-open {
+    background: #1a1a1a;
+    color: #fff;
+    border: 1px solid #fff;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-size: 14px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+}
+
+.btn-open:hover {
+    background: #fff;
+    color: #1a1a1a;
+}
+
+.btn-open svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+.main-content-hidden {
+    display: none;
+}
+
+
+/* --- 2. DESAIN KONTEN UTAMA --- */
+
+#main-content {
     background-image: url('background.PNG');
     background-size: cover;
     background-position: center;
@@ -42,9 +136,8 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    font-family: sans-serif;
     overflow-x: hidden;
-    padding: 40px 0;
+    padding: 20px 0;
 }
 
 .main-wrapper {
@@ -53,14 +146,21 @@ body {
     align-items: center;
     width: 100%;
     max-width: 800px;
-    padding: 20px;
+    padding: 10px;
     gap: 20px;
 }
 
+
+/* --- VIDEO DIBUAT BESAR (PROPORSI 9:16) --- */
+
 .video-container {
     position: relative;
-    height: 60vh;
-    max-width: 100%;
+    height: 85vh;
+    /* Memenuhi 85% tinggi layar HP */
+    width: auto;
+    /* Lebar otomatis menyesuaikan video */
+    max-width: 95%;
+    /* Agar tidak menyentuh pinggir layar */
     background: #000;
     display: flex;
     justify-content: center;
@@ -76,6 +176,9 @@ video {
     object-fit: contain;
     display: block;
 }
+
+
+/* Tombol Play Besar */
 
 .big-play {
     position: absolute;
@@ -103,23 +206,21 @@ video {
     margin-left: 4px;
 }
 
+
+/* Kontrol Video Bawaan (Bawah) */
+
 .video-controls {
     position: absolute;
     bottom: 0;
     left: 0;
     right: 0;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
-    padding: 20px 15px 10px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+    padding: 30px 15px 15px;
     display: flex;
     flex-direction: column;
     gap: 10px;
-    opacity: 0;
-    transition: opacity 0.3s;
-}
-
-.video-container:hover .video-controls,
-.video-container.show-controls .video-controls {
     opacity: 1;
+    /* Dibuat selalu muncul agar mudah dilihat */
 }
 
 .progress-container {
@@ -166,8 +267,11 @@ input[type="range"]::-webkit-slider-thumb {
     fill: currentColor;
 }
 
+
+/* --- KONTEN TEKS, GIFT, LOKASI --- */
+
 .content-overlay {
-    background: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.9);
     backdrop-filter: blur(5px);
     padding: 25px 30px;
     border-radius: 15px;
@@ -328,6 +432,9 @@ input[type="range"]::-webkit-slider-thumb {
     fill: #fff;
 }
 
+
+/* --- MODAL GIFT & TOAST --- */
+
 .modal {
     display: none;
     position: fixed;
@@ -435,9 +542,12 @@ input[type="range"]::-webkit-slider-thumb {
     transform: translateX(-50%) translateY(0);
 }
 
+
+/* --- TAMPILAN DI HP --- */
+
 @media (max-width: 600px) {
-    .video-container {
-        height: 50vh;
+    .cover-names {
+        font-size: 50px;
     }
     .font-centaur {
         font-size: 14px;
@@ -450,7 +560,7 @@ input[type="range"]::-webkit-slider-thumb {
     }
     .content-overlay {
         padding: 20px;
-        max-width: 90%;
+        max-width: 95%;
     }
     .bottom-actions {
         gap: 30px;
