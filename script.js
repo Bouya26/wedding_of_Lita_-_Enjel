@@ -12,16 +12,19 @@ document.addEventListener('DOMContentLoaded', () => {
         btnOpen.addEventListener('click', () => {
             cover.classList.add('slide-up');
             mainContent.classList.remove('main-content-hidden');
-
+            
+            // Putar Musik & Video (Muted)
             bgMusic.play().catch(e => console.log("Musik gagal diputar:", e));
-            video.play().catch(() => {});
-
+            video.play().catch(() => {}); 
+            
+            // Tampilkan tombol musik
             btnMusic.style.display = 'flex';
             btnMusic.classList.add('playing');
             window.scrollTo(0, 0);
         });
     }
 
+    // Tombol Mute/Unmute Musik
     if (btnMusic) {
         btnMusic.addEventListener('click', () => {
             if (bgMusic.paused) {
@@ -36,6 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // --- LOGIKA HITUNG MUNDUR ---
     const weddingDate = new Date("2026-12-22T19:00:00").getTime();
     const countdownTimer = setInterval(() => {
         const now = new Date().getTime();
@@ -61,6 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }, 1000);
 
+    // --- LOGIKA VIDEO ---
     const bigPlayBtn = document.getElementById('bigPlay');
     const btnPlayPause = document.getElementById('btnPlayPause');
     const btnRewind = document.getElementById('btnRewind');
@@ -122,24 +127,22 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        btnDownload.addEventListener('click', async() => {
+        btnDownload.addEventListener('click', async () => {
             try {
                 showToast('⬇️ Mengunduh video...');
                 const response = await fetch(video.src);
                 const blob = await response.blob();
                 const url = window.URL.createObjectURL(blob);
                 const a = document.createElement('a');
-                a.href = url;
-                a.download = 'Undangan-Pernikahan.mp4';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
+                a.href = url; a.download = 'Undangan-Pernikahan.mp4';
+                document.body.appendChild(a); a.click(); document.body.removeChild(a);
                 window.URL.revokeObjectURL(url);
                 showToast('✅ Video berhasil diunduh!');
             } catch (err) { showToast('❌ Gagal mengunduh'); }
         });
     }
 
+    // --- LOGIKA GIFT & SHARE ---
     const btnGift = document.getElementById('btnGift');
     const btnShare = document.getElementById('btnShare');
     const giftModal = document.getElementById('giftModal');
@@ -156,7 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
         closeGift.addEventListener('click', () => { giftModal.style.display = 'none'; });
         window.addEventListener('click', (e) => { if (e.target == giftModal) giftModal.style.display = 'none'; });
 
-        btnCopyRek.addEventListener('click', async() => {
+        btnCopyRek.addEventListener('click', async () => {
             try {
                 await navigator.clipboard.writeText(rekeningText.innerText);
                 showToast('✅ Nomor rekening berhasil disalin!');
@@ -173,24 +176,19 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (btnShare) {
-        btnShare.addEventListener('click', async() => {
+        btnShare.addEventListener('click', async () => {
             const shareData = { title: 'Undangan Pernikahan Lita & Enjel', text: 'Anda diundang ke pernikahan kami! 💍', url: window.location.href };
             if (navigator.share) {
-                try {
-                    await navigator.share(shareData);
-                    showToast('✅ Berhasil dibagikan!');
-                } catch (err) {}
+                try { await navigator.share(shareData); showToast('✅ Berhasil dibagikan!'); } catch (err) {}
             } else {
-                try {
-                    await navigator.clipboard.writeText(window.location.href);
-                    showToast('🔗 Link disalin ke clipboard!');
-                } catch (err) { showToast('❌ Gagal menyalin link'); }
+                try { await navigator.clipboard.writeText(window.location.href); showToast('🔗 Link disalin ke clipboard!'); } 
+                catch (err) { showToast('❌ Gagal menyalin link'); }
             }
         });
     }
 
+    // --- NOTIFIKASI TOAST ---
     let toastTimer;
-
     function showToast(message) {
         if (!toast) return;
         toast.textContent = message;
