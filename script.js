@@ -13,9 +13,14 @@ document.addEventListener('DOMContentLoaded', () => {
             cover.classList.add('slide-up');
             mainContent.classList.remove('main-content-hidden');
             
-            // Putar Musik & Video (Muted)
-            bgMusic.play().catch(e => console.log("Musik gagal diputar:", e));
+            // 1. Putar Video Terlebih Dahulu (Fokus ke video)
             video.play().catch(() => {}); 
+            
+            // 2. Beri jeda 0.5 detik (500ms) sebelum musik diputar
+            // Ini mencegah video patah-patah karena memori HP dipaksa kerja dua kali
+            setTimeout(() => {
+                bgMusic.play().catch(e => console.log("Musik gagal diputar:", e));
+            }, 500); 
             
             // Tampilkan tombol musik
             btnMusic.style.display = 'flex';
