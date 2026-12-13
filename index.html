@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,6 +8,7 @@
     <link rel="stylesheet" href="style.css" />
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
     <!-- ELEMEN MUSIK LATAR -->
@@ -33,11 +35,11 @@
     <!-- 2. KONTEN UTAMA -->
     <div id="main-content" class="main-content-hidden">
         <div class="main-wrapper fade-in-element">
-            
+
             <!-- VIDEO (preload diubah menjadi metadata agar ringan) -->
             <div class="video-container" id="videoContainer">
                 <video id="weddingVideo" src="videos/undanganenjelita.mp4" playsinline loop preload="metadata" muted></video>
-                
+
                 <div id="bigPlay" class="big-play">
                     <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
                 </div>
@@ -64,12 +66,20 @@
                     <h2 class="font-centaur">OUR WEDDING</h2>
                     <p class="font-larken">A lifetime begins with you.</p>
                     <p class="font-centaur date-text">22 Desember 2026</p>
-                    
+
                     <div id="countdown" class="countdown-container">
-                        <div class="countdown-box"><span id="days">0</span><p>Hari</p></div>
-                        <div class="countdown-box"><span id="hours">0</span><p>Jam</p></div>
-                        <div class="countdown-box"><span id="minutes">0</span><p>Menit</p></div>
-                        <div class="countdown-box"><span id="seconds">0</span><p>Detik</p></div>
+                        <div class="countdown-box"><span id="days">0</span>
+                            <p>Hari</p>
+                        </div>
+                        <div class="countdown-box"><span id="hours">0</span>
+                            <p>Jam</p>
+                        </div>
+                        <div class="countdown-box"><span id="minutes">0</span>
+                            <p>Menit</p>
+                        </div>
+                        <div class="countdown-box"><span id="seconds">0</span>
+                            <p>Detik</p>
+                        </div>
                     </div>
 
                     <p class="font-centaur" style="margin-top: 15px;">Terima kasih telah menjadi bagian dari cerita cinta kami.</p>
@@ -77,8 +87,7 @@
                 </div>
 
                 <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Lita+%26+Enjel&dates=20261222T110000Z/20261222T150000Z&details=Kami+menantikan+kehadiran+Anda.&location=Anging+Mammiri+Ballroom" target="_blank" class="btn-save-date">
-                    <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
-                    Simpan Tanggal
+                    <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg> Simpan Tanggal
                 </a>
 
                 <div class="bottom-actions">
@@ -96,13 +105,12 @@
             <!-- INFO ACARA & LOKASI MAPS -->
             <div class="content-overlay fade-in-element location-box">
                 <h2 class="font-centaur" style="font-weight: bold; margin-bottom: 15px;">Lokasi Acara</h2>
-                
+
                 <div class="location-item">
                     <h3 class="font-larken" style="font-size: 16px; color: #000; margin-bottom: 5px;">Ibadah Pemberkatan</h3>
                     <p class="font-centaur" style="font-size: 14px; margin-bottom: 10px;">Gereja / Tempat Ibadah</p>
                     <a href="https://maps.app.goo.gl/WhPthH99AW4Qapcg7" target="_blank" class="btn-maps">
-                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                        Buka Peta Pemberkatan
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg> Buka Peta Pemberkatan
                     </a>
                 </div>
 
@@ -112,8 +120,7 @@
                     <h3 class="font-larken" style="font-size: 16px; color: #000; margin-bottom: 5px;">Resepsi Perkawinan</h3>
                     <p class="font-centaur" style="font-size: 14px; margin-bottom: 10px;">Anging Mammiri Ballroom</p>
                     <a href="https://maps.app.goo.gl/jeF3bN9AYuZDYUT16" target="_blank" class="btn-maps">
-                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                        Buka Peta Resepsi
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg> Buka Peta Resepsi
                     </a>
                 </div>
             </div>
