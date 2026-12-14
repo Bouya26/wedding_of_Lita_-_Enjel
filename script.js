@@ -13,10 +13,10 @@ document.addEventListener('DOMContentLoaded', () => {
             cover.classList.add('slide-up');
             mainContent.classList.remove('main-content-hidden');
             
-            // 1. Putar Video Terlebih Dahulu
+            // Putar video dulu agar tidak bentrok
             video.play().catch(() => {}); 
             
-            // 2. Beri jeda 1 detik sebelum musik menyala
+            // Jeda 1 detik sebelum musik menyala
             setTimeout(() => {
                 bgMusic.play().catch(e => console.log("Musik gagal diputar:", e));
             }, 1000); 
@@ -129,11 +129,11 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // --- LOGIKA UNDUH (TRIK TEKAN LAMA) ---
+        // --- LOGIKA UNDUH ---
         btnDownload.addEventListener('click', () => {
             showToast('⬇️ Tekan lama pada video untuk menyimpan');
             setTimeout(() => {
-                alert("Untuk menyimpan video ke galeri HP:\n1. Tekan dan tahan (long press) pada video undangan.\n2. Pilih 'Simpan Video' atau 'Download Image/Video'.");
+                alert("Untuk menyimpan video ke galeri HP:\n1. Tekan dan tahan (long press) pada video undangan.\n2. Pilih 'Simpan Video' atau 'Download'.");
             }, 500);
         });
     }
