@@ -13,23 +13,20 @@ document.addEventListener('DOMContentLoaded', () => {
             cover.classList.add('slide-up');
             mainContent.classList.remove('main-content-hidden');
             
-            // 1. Putar Video Terlebih Dahulu (Fokus ke video)
+            // 1. Putar Video Terlebih Dahulu
             video.play().catch(() => {}); 
             
-            // 2. Beri jeda 0.5 detik (500ms) sebelum musik diputar
-            // Ini mencegah video patah-patah karena memori HP dipaksa kerja dua kali
+            // 2. Beri jeda 1 detik sebelum musik menyala
             setTimeout(() => {
                 bgMusic.play().catch(e => console.log("Musik gagal diputar:", e));
-            }, 500); 
+            }, 1000); 
             
-            // Tampilkan tombol musik
             btnMusic.style.display = 'flex';
             btnMusic.classList.add('playing');
             window.scrollTo(0, 0);
         });
     }
 
-    // Tombol Mute/Unmute Musik
     if (btnMusic) {
         btnMusic.addEventListener('click', () => {
             if (bgMusic.paused) {
@@ -132,18 +129,11 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        btnDownload.addEventListener('click', async () => {
-            try {
-                showToast('⬇️ Mengunduh video...');
-                const response = await fetch(video.src);
-                const blob = await response.blob();
-                const url = window.URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url; a.download = 'Undangan-Pernikahan.mp4';
-                document.body.appendChild(a); a.click(); document.body.removeChild(a);
-                window.URL.revokeObjectURL(url);
-                showToast('✅ Video berhasil diunduh!');
-            } catch (err) { showToast('❌ Gagal mengunduh'); }
+        btnDownload.addEventListener('click', () => {
+            showToast('⬇️ Tekan lama pada video untuk menyimpan');
+            setTimeout(() => {
+                alert("Untuk menyimpan video ke galeri HP:\n1. Tekan dan tahan (long press) pada video undangan.\n2. Pilih 'Simpan Video' atau 'Download Image/Video'.");
+            }, 500);
         });
     }
 
