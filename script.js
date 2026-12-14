@@ -12,15 +12,15 @@ document.addEventListener('DOMContentLoaded', () => {
         btnOpen.addEventListener('click', () => {
             cover.classList.add('slide-up');
             mainContent.classList.remove('main-content-hidden');
-            
+
             // Putar video dulu agar tidak bentrok
-            video.play().catch(() => {}); 
-            
+            video.play().catch(() => {});
+
             // Jeda 1 detik sebelum musik menyala
             setTimeout(() => {
                 bgMusic.play().catch(e => console.log("Musik gagal diputar:", e));
-            }, 1000); 
-            
+            }, 1000);
+
             btnMusic.style.display = 'flex';
             btnMusic.classList.add('playing');
             window.scrollTo(0, 0);
@@ -155,7 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
         closeGift.addEventListener('click', () => { giftModal.style.display = 'none'; });
         window.addEventListener('click', (e) => { if (e.target == giftModal) giftModal.style.display = 'none'; });
 
-        btnCopyRek.addEventListener('click', async () => {
+        btnCopyRek.addEventListener('click', async() => {
             try {
                 await navigator.clipboard.writeText(rekeningText.innerText);
                 showToast('✅ Nomor rekening berhasil disalin!');
@@ -172,19 +172,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (btnShare) {
-        btnShare.addEventListener('click', async () => {
+        btnShare.addEventListener('click', async() => {
             const shareData = { title: 'Undangan Pernikahan Lita & Enjel', text: 'Anda diundang ke pernikahan kami! 💍', url: window.location.href };
             if (navigator.share) {
-                try { await navigator.share(shareData); showToast('✅ Berhasil dibagikan!'); } catch (err) {}
+                try { await navigator.share(shareData);
+                    showToast('✅ Berhasil dibagikan!'); } catch (err) {}
             } else {
-                try { await navigator.clipboard.writeText(window.location.href); showToast('🔗 Link disalin ke clipboard!'); } 
-                catch (err) { showToast('❌ Gagal menyalin link'); }
+                try { await navigator.clipboard.writeText(window.location.href);
+                    showToast('🔗 Link disalin ke clipboard!'); } catch (err) { showToast('❌ Gagal menyalin link'); }
             }
         });
     }
 
     // --- NOTIFIKASI TOAST ---
     let toastTimer;
+
     function showToast(message) {
         if (!toast) return;
         toast.textContent = message;
