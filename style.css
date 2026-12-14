@@ -53,7 +53,7 @@ html, body {
     box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
     border-radius: 10px; 
     overflow: hidden; 
-    transform: translateZ(0); 
+    transform: translateZ(0); /* Hardware Acceleration */
     will-change: transform;
 }
 video { 
@@ -61,7 +61,7 @@ video {
     width: auto; 
     object-fit: contain; 
     display: block; 
-    transform: translateZ(0); 
+    transform: translateZ(0); /* Hardware Acceleration */
 }
 .big-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 60px; height: 60px; background: rgba(255, 255, 255, 0.8); border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; }
 .big-play.hidden { display: none; }
