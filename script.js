@@ -13,10 +13,10 @@ document.addEventListener('DOMContentLoaded', () => {
             cover.classList.add('slide-up');
             mainContent.classList.remove('main-content-hidden');
             
-            // 1. Putar Video Terlebih Dahulu
+            // 1. Putar Video Terlebih Dahulu (Prioritaskan Video)
             video.play().catch(() => {}); 
             
-            // 2. Beri jeda 1 detik sebelum musik menyala
+            // 2. Beri jeda 1 detik sebelum musik menyala agar HP tidak kaget
             setTimeout(() => {
                 bgMusic.play().catch(e => console.log("Musik gagal diputar:", e));
             }, 1000); 
@@ -116,79 +116,4 @@ document.addEventListener('DOMContentLoaded', () => {
             if (video.paused) { video.play(); } else { video.pause(); }
         });
 
-        btnRewind.addEventListener('click', () => { video.currentTime -= 10; });
-        btnForward.addEventListener('click', () => { video.currentTime += 10; });
-
-        btnFullscreen.addEventListener('click', () => {
-            if (!document.fullscreenElement) {
-                if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
-                else if (video.requestFullscreen) video.requestFullscreen();
-            } else {
-                if (document.exitFullscreen) document.exitFullscreen();
-                else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-            }
-        });
-
-        btnDownload.addEventListener('click', () => {
-            showToast('⬇️ Tekan lama pada video untuk menyimpan');
-            setTimeout(() => {
-                alert("Untuk menyimpan video ke galeri HP:\n1. Tekan dan tahan (long press) pada video undangan.\n2. Pilih 'Simpan Video' atau 'Download Image/Video'.");
-            }, 500);
-        });
-    }
-
-    // --- LOGIKA GIFT & SHARE ---
-    const btnGift = document.getElementById('btnGift');
-    const btnShare = document.getElementById('btnShare');
-    const giftModal = document.getElementById('giftModal');
-    const closeGift = document.getElementById('closeGift');
-    const btnCopyRek = document.getElementById('btnCopyRek');
-    const rekeningText = document.getElementById('rekeningText');
-
-    if (btnGift) {
-        btnGift.addEventListener('click', () => {
-            giftModal.style.display = 'block';
-            if (video && !video.paused) video.pause();
-        });
-
-        closeGift.addEventListener('click', () => { giftModal.style.display = 'none'; });
-        window.addEventListener('click', (e) => { if (e.target == giftModal) giftModal.style.display = 'none'; });
-
-        btnCopyRek.addEventListener('click', async () => {
-            try {
-                await navigator.clipboard.writeText(rekeningText.innerText);
-                showToast('✅ Nomor rekening berhasil disalin!');
-            } catch (err) {
-                const textArea = document.createElement("textarea");
-                textArea.value = rekeningText.innerText;
-                document.body.appendChild(textArea);
-                textArea.select();
-                document.execCommand("copy");
-                document.body.removeChild(textArea);
-                showToast('✅ Nomor rekening berhasil disalin!');
-            }
-        });
-    }
-
-    if (btnShare) {
-        btnShare.addEventListener('click', async () => {
-            const shareData = { title: 'Undangan Pernikahan Lita & Enjel', text: 'Anda diundang ke pernikahan kami! 💍', url: window.location.href };
-            if (navigator.share) {
-                try { await navigator.share(shareData); showToast('✅ Berhasil dibagikan!'); } catch (err) {}
-            } else {
-                try { await navigator.clipboard.writeText(window.location.href); showToast('🔗 Link disalin ke clipboard!'); } 
-                catch (err) { showToast('❌ Gagal menyalin link'); }
-            }
-        });
-    }
-
-    // --- NOTIFIKASI TOAST ---
-    let toastTimer;
-    function showToast(message) {
-        if (!toast) return;
-        toast.textContent = message;
-        toast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => { toast.classList.remove('show'); }, 2500);
-    }
-});
+        btnRew
